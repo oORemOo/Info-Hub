@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "ระบบประกาศ"
+version = "1.0.0"
+id = "artifacts/announce"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20980
+
+[services.development]
+run = "pnpm --filter @workspace/announce run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/announce", "run", "build" ]
+publicDir = "artifacts/announce/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20980"
+BASE_PATH = "/"

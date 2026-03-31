@@ -16,6 +16,16 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
 
+## Artifacts
+
+### `artifacts/announce` (`@workspace/announce`)
+
+React + Vite announcement system web app. Public-facing page with tabs (ทั้งหมด, ประกาศ, คำสั่ง, อื่นๆ) and password-protected admin panel.
+
+- Default admin password: `admin1234` (override with `ADMIN_PASSWORD` env var)
+- Admin routes: `/admin/login`, `/admin`, `/admin/announcements`, `/admin/manuals`
+- File uploads stored in `artifacts/api-server/uploads/` directory
+
 ## Structure
 
 ```text

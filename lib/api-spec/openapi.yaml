@@ -1,15 +1,22 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: API specification for Announcement System
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: announcements
+    description: Announcement operations
+  - name: manuals
+    description: Manual/Form operations
+  - name: files
+    description: File upload operations
+  - name: admin
+    description: Admin operations
 paths:
   /healthz:
     get:
@@ -24,6 +31,240 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /announcements:
+    get:
+      operationId: getAnnouncements
+      tags: [announcements]
+      summary: Get all announcements
+      parameters:
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [announcement, order]
+          description: Filter by type
+        - name: search
+          in: query
+          schema:
+            type: string
+          description: Search by title
+      responses:
+        "200":
+          description: List of announcements
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Announcement"
+    post:
+      operationId: createAnnouncement
+      tags: [announcements]
+      summary: Create an announcement
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAnnouncement"
+      responses:
+        "201":
+          description: Created announcement
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Announcement"
+
+  /announcements/{id}:
+    get:
+      operationId: getAnnouncement
+      tags: [announcements]
+      summary: Get announcement by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Announcement
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Announcement"
+        "404":
+          description: Not found
+    put:
+      operationId: updateAnnouncement
+      tags: [announcements]
+      summary: Update announcement
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAnnouncement"
+      responses:
+        "200":
+          description: Updated announcement
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Announcement"
+    delete:
+      operationId: deleteAnnouncement
+      tags: [announcements]
+      summary: Delete announcement
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /manuals:
+    get:
+      operationId: getManuals
+      tags: [manuals]
+      summary: Get all manual groups
+      responses:
+        "200":
+          description: List of manual groups
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ManualGroup"
+    post:
+      operationId: createManual
+      tags: [manuals]
+      summary: Create a manual group
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateManualGroup"
+      responses:
+        "201":
+          description: Created manual group
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ManualGroup"
+
+  /manuals/{id}:
+    put:
+      operationId: updateManual
+      tags: [manuals]
+      summary: Update manual group
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateManualGroup"
+      responses:
+        "200":
+          description: Updated manual group
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ManualGroup"
+    delete:
+      operationId: deleteManual
+      tags: [manuals]
+      summary: Delete manual group
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /upload:
+    post:
+      operationId: uploadFile
+      tags: [files]
+      summary: Upload a PDF file
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+              required:
+                - file
+      responses:
+        "200":
+          description: Upload result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UploadResult"
+
+  /admin/verify:
+    post:
+      operationId: verifyAdminPassword
+      tags: [admin]
+      summary: Verify admin password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                password:
+                  type: string
+              required:
+                - password
+      responses:
+        "200":
+          description: Verification result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminVerifyResult"
+
+  /stats:
+    get:
+      operationId: getStats
+      tags: [announcements]
+      summary: Get announcement statistics
+      responses:
+        "200":
+          description: Stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Stats"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +275,164 @@ components:
       required:
         - status
 
+    AnnouncementFile:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        url:
+          type: string
+        announcementId:
+          type: integer
+      required:
+        - id
+        - name
+        - url
+        - announcementId
+
+    Announcement:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        type:
+          type: string
+          enum: [announcement, order]
+        date:
+          type: string
+        createdAt:
+          type: string
+        files:
+          type: array
+          items:
+            $ref: "#/components/schemas/AnnouncementFile"
+      required:
+        - id
+        - title
+        - type
+        - date
+        - createdAt
+        - files
+
+    CreateAnnouncement:
+      type: object
+      properties:
+        title:
+          type: string
+        type:
+          type: string
+          enum: [announcement, order]
+        date:
+          type: string
+        fileIds:
+          type: array
+          items:
+            type: integer
+      required:
+        - title
+        - type
+        - date
+
+    ManualFile:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        url:
+          type: string
+        manualGroupId:
+          type: integer
+        sortOrder:
+          type: integer
+      required:
+        - id
+        - name
+        - url
+        - manualGroupId
+        - sortOrder
+
+    ManualGroup:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        date:
+          type: string
+        createdAt:
+          type: string
+        files:
+          type: array
+          items:
+            $ref: "#/components/schemas/ManualFile"
+      required:
+        - id
+        - title
+        - date
+        - createdAt
+        - files
+
+    CreateManualGroup:
+      type: object
+      properties:
+        title:
+          type: string
+        date:
+          type: string
+        fileIds:
+          type: array
+          items:
+            type: integer
+      required:
+        - title
+        - date
+
+    UploadResult:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        url:
+          type: string
+      required:
+        - id
+        - name
+        - url
+
+    AdminVerifyResult:
+      type: object
+      properties:
+        success:
+          type: boolean
+        token:
+          type: string
+      required:
+        - success
+
+    Stats:
+      type: object
+      properties:
+        total:
+          type: integer
+        announcements:
+          type: integer
+        orders:
+          type: integer
+        manuals:
+          type: integer
+        lastUpdated:
+          type: string
+      required:
+        - total
+        - announcements
+        - orders
+        - manuals
