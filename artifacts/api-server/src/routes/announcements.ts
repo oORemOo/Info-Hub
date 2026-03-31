@@ -37,7 +37,7 @@ router.get("/announcements", async (req, res): Promise<void> => {
 });
 
 router.post("/announcements", async (req, res): Promise<void> => {
-  const { title, type, date, fileIds } = req.body;
+  const { title, type, date, fileIds, links } = req.body;
 
   if (!title || !type || !date) {
     res.status(400).json({ error: "Missing required fields" });
@@ -50,11 +50,6 @@ router.post("/announcements", async (req, res): Promise<void> => {
     .returning();
 
   if (fileIds && Array.isArray(fileIds) && fileIds.length > 0) {
-    const uploadedFiles = await db
-      .select()
-      .from(uploadedFilesTable)
-      .where(eq(uploadedFilesTable.id, fileIds[0]));
-
     for (const fileId of fileIds) {
       const [file] = await db
         .select()
@@ -64,6 +59,18 @@ router.post("/announcements", async (req, res): Promise<void> => {
         await db.insert(announcementFilesTable).values({
           name: file.name,
           url: file.url,
+          announcementId: announcement.id,
+        });
+      }
+    }
+  }
+
+  if (links && Array.isArray(links)) {
+    for (const link of links) {
+      if (link.name && link.url) {
+        await db.insert(announcementFilesTable).values({
+          name: link.name,
+          url: link.url,
           announcementId: announcement.id,
         });
       }
@@ -114,7 +121,7 @@ router.put("/announcements/:id", async (req, res): Promise<void> => {
     return;
   }
 
-  const { title, type, date, fileIds } = req.body;
+  const { title, type, date, fileIds, links } = req.body;
 
   if (!title || !type || !date) {
     res.status(400).json({ error: "Missing required fields" });
@@ -132,11 +139,11 @@ router.put("/announcements/:id", async (req, res): Promise<void> => {
     return;
   }
 
-  if (fileIds && Array.isArray(fileIds)) {
-    await db
-      .delete(announcementFilesTable)
-      .where(eq(announcementFilesTable.announcementId, id));
+  await db
+    .delete(announcementFilesTable)
+    .where(eq(announcementFilesTable.announcementId, id));
 
+  if (fileIds && Array.isArray(fileIds)) {
     for (const fileId of fileIds) {
       const [file] = await db
         .select()
@@ -146,6 +153,18 @@ router.put("/announcements/:id", async (req, res): Promise<void> => {
         await db.insert(announcementFilesTable).values({
           name: file.name,
           url: file.url,
+          announcementId: announcement.id,
+        });
+      }
+    }
+  }
+
+  if (links && Array.isArray(links)) {
+    for (const link of links) {
+      if (link.name && link.url) {
+        await db.insert(announcementFilesTable).values({
+          name: link.name,
+          url: link.url,
           announcementId: announcement.id,
         });
       }

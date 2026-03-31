@@ -25,7 +25,7 @@ router.get("/manuals", async (_req, res): Promise<void> => {
 });
 
 router.post("/manuals", async (req, res): Promise<void> => {
-  const { title, date, fileIds } = req.body;
+  const { title, date, fileIds, links } = req.body;
 
   if (!title || !date) {
     res.status(400).json({ error: "Missing required fields" });
@@ -37,9 +37,10 @@ router.post("/manuals", async (req, res): Promise<void> => {
     .values({ title, date })
     .returning();
 
+  let sortIdx = 0;
+
   if (fileIds && Array.isArray(fileIds) && fileIds.length > 0) {
-    for (let i = 0; i < fileIds.length; i++) {
-      const fileId = fileIds[i];
+    for (const fileId of fileIds) {
       const [file] = await db
         .select()
         .from(uploadedFilesTable)
@@ -49,7 +50,20 @@ router.post("/manuals", async (req, res): Promise<void> => {
           name: file.name,
           url: file.url,
           manualGroupId: group.id,
-          sortOrder: i,
+          sortOrder: sortIdx++,
+        });
+      }
+    }
+  }
+
+  if (links && Array.isArray(links)) {
+    for (const link of links) {
+      if (link.name && link.url) {
+        await db.insert(manualFilesTable).values({
+          name: link.name,
+          url: link.url,
+          manualGroupId: group.id,
+          sortOrder: sortIdx++,
         });
       }
     }
@@ -73,7 +87,7 @@ router.put("/manuals/:id", async (req, res): Promise<void> => {
     return;
   }
 
-  const { title, date, fileIds } = req.body;
+  const { title, date, fileIds, links } = req.body;
 
   if (!title || !date) {
     res.status(400).json({ error: "Missing required fields" });
@@ -91,13 +105,14 @@ router.put("/manuals/:id", async (req, res): Promise<void> => {
     return;
   }
 
-  if (fileIds && Array.isArray(fileIds)) {
-    await db
-      .delete(manualFilesTable)
-      .where(eq(manualFilesTable.manualGroupId, id));
+  await db
+    .delete(manualFilesTable)
+    .where(eq(manualFilesTable.manualGroupId, id));
 
-    for (let i = 0; i < fileIds.length; i++) {
-      const fileId = fileIds[i];
+  let sortIdx = 0;
+
+  if (fileIds && Array.isArray(fileIds)) {
+    for (const fileId of fileIds) {
       const [file] = await db
         .select()
         .from(uploadedFilesTable)
@@ -107,7 +122,20 @@ router.put("/manuals/:id", async (req, res): Promise<void> => {
           name: file.name,
           url: file.url,
           manualGroupId: group.id,
-          sortOrder: i,
+          sortOrder: sortIdx++,
+        });
+      }
+    }
+  }
+
+  if (links && Array.isArray(links)) {
+    for (const link of links) {
+      if (link.name && link.url) {
+        await db.insert(manualFilesTable).values({
+          name: link.name,
+          url: link.url,
+          manualGroupId: group.id,
+          sortOrder: sortIdx++,
         });
       }
     }
