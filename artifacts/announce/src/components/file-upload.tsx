@@ -78,7 +78,7 @@ export function FileUpload({ onFilesChange, files = [] }: FileUploadProps) {
             {uploadedFiles.map(file => (
               <li key={file.id} className="flex items-center justify-between py-2 px-3 bg-white border border-gray-200 rounded-md">
                 <div className="flex items-center gap-2 overflow-hidden">
-                  <FileText className="w-4 h-4 text-[#800020] shrink-0" />
+                  <FileText className="w-4 h-4 text-[#CC0000] shrink-0" />
                   <span className="text-sm text-gray-700 truncate">{file.name}</span>
                 </div>
                 <button

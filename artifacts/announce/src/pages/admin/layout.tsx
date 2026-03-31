@@ -25,30 +25,38 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   ];
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA] flex">
+    <div className="min-h-screen bg-gray-50 flex">
       {/* Sidebar */}
       <aside className="w-[280px] bg-white border-r border-gray-200 flex flex-col fixed h-full z-10 shadow-sm">
-        <div className="h-16 flex items-center px-6 border-b border-gray-200 bg-[#800020] text-white">
-          <ShieldCheck className="w-5 h-5 mr-3 opacity-90" />
+        <div className="h-16 flex items-center px-6 border-b border-gray-200 bg-black text-white">
+          <ShieldCheck className="w-5 h-5 mr-3 text-[#CC0000]" />
           <h2 className="text-[17px] font-bold tracking-wide">Admin Portal</h2>
         </div>
         <nav className="flex-1 py-6 px-4 space-y-1.5 overflow-y-auto">
           {navItems.map((item) => {
             const isActive = location === item.href || (item.href !== "/admin" && location.startsWith(item.href));
             return (
-              <Link key={item.href} href={item.href} className={`flex items-center gap-3 px-4 py-3 rounded-lg text-[15px] font-semibold transition-all ${isActive ? 'bg-[#800020]/10 text-[#800020]' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'}`}>
-                <item.icon className={`w-[22px] h-[22px] ${isActive ? 'text-[#800020]' : 'text-gray-400'}`} />
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`flex items-center gap-3 px-4 py-3 rounded-lg text-[15px] font-semibold transition-all ${
+                  isActive
+                    ? "bg-[#CC0000]/10 text-[#CC0000] border border-[#CC0000]/20"
+                    : "text-gray-600 hover:bg-gray-50 hover:text-black"
+                }`}
+              >
+                <item.icon className={`w-[22px] h-[22px] ${isActive ? "text-[#CC0000]" : "text-gray-400"}`} />
                 {item.label}
               </Link>
             );
           })}
         </nav>
-        <div className="p-4 border-t border-gray-200 bg-gray-50/50">
+        <div className="p-4 border-t border-gray-200">
           <button
             onClick={handleLogout}
-            className="flex items-center gap-3 px-4 py-3 w-full rounded-lg text-[15px] font-semibold text-gray-600 hover:bg-white hover:shadow-sm hover:text-gray-900 transition-all border border-transparent hover:border-gray-200"
+            className="flex items-center gap-3 px-4 py-3 w-full rounded-lg text-[15px] font-semibold text-gray-600 hover:bg-red-50 hover:text-[#CC0000] transition-all"
           >
-            <LogOut className="w-[22px] h-[22px] text-gray-400" />
+            <LogOut className="w-[22px] h-[22px]" />
             ออกจากระบบ (Logout)
           </button>
         </div>
@@ -58,7 +66,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <main className="flex-1 ml-[280px] min-w-0">
         <header className="h-16 bg-white border-b border-gray-200 flex items-center px-8 sticky top-0 z-10 shadow-sm">
           <div className="flex items-center text-[14px] font-medium text-gray-500">
-            <Link href="/" className="hover:text-gray-900 flex items-center gap-2 transition-colors">
+            <Link href="/" className="hover:text-black flex items-center gap-2 transition-colors">
               <span className="text-lg">&larr;</span> กลับสู่หน้าเว็บไซต์หลัก (Back to Public Site)
             </Link>
           </div>

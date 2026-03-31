@@ -106,7 +106,7 @@ export default function AdminManuals() {
     <div className="space-y-6">
       <div className="flex justify-between items-center bg-white p-6 rounded-xl shadow-sm border border-gray-200">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 tracking-tight">จัดการ อื่นๆ (แบบฟอร์ม)</h1>
+          <h1 className="text-2xl font-bold text-black tracking-tight">จัดการ อื่นๆ (แบบฟอร์ม)</h1>
           <p className="text-gray-500 mt-1 font-medium">เพิ่ม ลบ แก้ไข ข้อมูลกลุ่มแบบฟอร์มหรือคู่มือ</p>
         </div>
         <Dialog open={isOpen} onOpenChange={(open) => {
@@ -114,23 +114,23 @@ export default function AdminManuals() {
           if(!open) resetForm();
         }}>
           <DialogTrigger asChild>
-            <Button className="bg-[#800020] hover:bg-[#600018] text-white font-semibold h-11 px-6 shadow-sm">
+            <Button className="bg-[#CC0000] hover:bg-[#AA0000] text-white font-semibold h-11 px-6 shadow-sm">
               <Plus className="w-5 h-5 mr-2" />
               เพิ่มรายการใหม่ (Add New)
             </Button>
           </DialogTrigger>
           <DialogContent className="sm:max-w-[600px] p-0 overflow-hidden border-0 shadow-xl">
-            <div className="bg-[#800020] px-6 py-4">
+            <div className="bg-[#CC0000] px-6 py-4">
               <DialogTitle className="text-white text-lg font-bold">เพิ่มกลุ่มแบบฟอร์มใหม่</DialogTitle>
             </div>
             <form onSubmit={handleSubmit} className="p-6 space-y-5 bg-white">
               <div className="space-y-2">
                 <Label className="text-[15px] font-semibold text-gray-700">ชื่อกลุ่ม/หมวดหมู่ (Group Title)</Label>
-                <Input className="h-11 bg-gray-50 border-gray-200 focus-visible:ring-[#800020]" value={title} onChange={(e) => setTitle(e.target.value)} required />
+                <Input className="h-11 bg-gray-50 border-gray-200 focus-visible:ring-[#CC0000]" value={title} onChange={(e) => setTitle(e.target.value)} required />
               </div>
               <div className="space-y-2">
                 <Label className="text-[15px] font-semibold text-gray-700">วันที่ (Date)</Label>
-                <Input className="h-11 bg-gray-50 border-gray-200 focus-visible:ring-[#800020] font-mono" value={date} onChange={(e) => setDate(e.target.value)} placeholder="DD-MM-YYYY" required />
+                <Input className="h-11 bg-gray-50 border-gray-200 focus-visible:ring-[#CC0000] font-mono" value={date} onChange={(e) => setDate(e.target.value)} placeholder="DD-MM-YYYY" required />
               </div>
               <div className="space-y-3 pt-4 border-t border-gray-100">
                 <Label className="text-[15px] font-semibold text-gray-700">ไฟล์แนบ (Files) - สามารถเพิ่มได้หลายไฟล์</Label>
@@ -138,7 +138,7 @@ export default function AdminManuals() {
               </div>
               <div className="flex justify-end pt-5 gap-3">
                 <Button type="button" variant="outline" className="h-11 px-6 font-semibold" onClick={() => setIsOpen(false)}>ยกเลิก</Button>
-                <Button type="submit" disabled={createMutation.isPending} className="h-11 px-8 bg-[#800020] hover:bg-[#600018] text-white font-semibold">
+                <Button type="submit" disabled={createMutation.isPending} className="h-11 px-8 bg-[#CC0000] hover:bg-[#AA0000] text-white font-semibold">
                   {createMutation.isPending ? "กำลังบันทึก..." : "บันทึกข้อมูล"}
                 </Button>
               </div>
@@ -182,7 +182,7 @@ export default function AdminManuals() {
       <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-[15px] text-left">
-            <thead className="bg-[#F8F9FA] text-gray-600 font-bold border-b border-gray-200">
+            <thead className="bg-white text-gray-600 font-bold border-b border-gray-200">
               <tr>
                 <th className="px-6 py-4 w-[15%]">วันที่ (Date)</th>
                 <th className="px-6 py-4 w-[45%]">หมวดหมู่ (Group Title)</th>
@@ -208,7 +208,7 @@ export default function AdminManuals() {
                     <div className="flex flex-col gap-1.5">
                       {item.files?.map(f => (
                         <span key={f.id} className="inline-flex items-center text-[13px] font-medium text-gray-500 bg-gray-50 px-2 py-1 rounded">
-                          <FileText className="w-3.5 h-3.5 mr-1.5 text-[#800020]" /> <span className="truncate max-w-[150px]">{f.name}</span>
+                          <FileText className="w-3.5 h-3.5 mr-1.5 text-[#CC0000]" /> <span className="truncate max-w-[150px]">{f.name}</span>
                         </span>
                       ))}
                       {(!item.files || item.files.length === 0) && (
