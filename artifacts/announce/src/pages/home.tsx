@@ -3,6 +3,7 @@ import { useGetAnnouncements, useGetManuals } from "@workspace/api-client-react"
 import { FileText, Download, ChevronRight, Megaphone, ClipboardList, FolderOpen, Search } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useLocation } from "wouter";
+import logo from "@/assets/logo.png";
 
 type TabType = "all" | "announcement" | "order" | "manual";
 
@@ -48,14 +49,12 @@ export default function Home() {
       </div>
 
       {/* Header */}
-      <header className="bg-[#CC0000] text-white">
-        <div className="max-w-6xl mx-auto px-6 py-8 flex items-center gap-5">
-          <div className="w-14 h-14 rounded-full bg-white flex items-center justify-center flex-shrink-0 shadow-md">
-            <Megaphone className="w-7 h-7 text-[#CC0000]" />
-          </div>
-          <div>
-            <h1 className="text-[26px] font-extrabold tracking-tight leading-tight">ระบบประกาศ</h1>
-            <p className="text-white/75 text-[14px] mt-0.5 font-medium">Announcement System — เอกสาร ประกาศ และคำสั่งภายในองค์กร</p>
+      <header className="bg-white border-b-4 border-[#CC0000]">
+        <div className="max-w-6xl mx-auto px-6 py-5 flex items-center gap-5">
+          <img src={logo} alt="AIRA Securities" className="h-16 w-auto object-contain flex-shrink-0" />
+          <div className="border-l border-gray-200 pl-5">
+            <h1 className="text-[22px] font-extrabold tracking-tight text-black leading-tight">ระบบประกาศ</h1>
+            <p className="text-gray-500 text-[13px] mt-0.5 font-medium">Announcement System — เอกสาร ประกาศ และคำสั่งภายในองค์กร</p>
           </div>
         </div>
       </header>
